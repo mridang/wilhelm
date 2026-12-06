@@ -39,7 +39,7 @@ func Forge() *Gadget {
 }
 
 // Crate holds one value.
-type Crate[T comparable] struct {
+type Crate[T any] struct {
 	V T
 }
 
