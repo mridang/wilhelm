@@ -46,7 +46,7 @@ type Tag struct {
 	Base
 }
 
-// Count reports how many names were given.
+// Count reports how many names were given and any error.
 func Count(name string, n int) (out string, err error) {
 	return name, nil
 }
