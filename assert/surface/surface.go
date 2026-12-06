@@ -62,7 +62,7 @@ func Pick[T any](v T) T {
 // Limit is the default limit.
 var Limit = 10
 
-// Hello greets.
+// Hello returns a greeting.
 func Hello() string {
 	return "hi"
 }
