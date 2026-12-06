@@ -18,6 +18,7 @@ type Marker interface{}
 type Sizer interface {
 	Marker
 	Size() int
+	sealed()
 }
 
 // Base is a named value with a label method.
