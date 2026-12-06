@@ -10,7 +10,7 @@ type Opt[T any] struct {
 	Matcher types.GomegaMatcher
 }
 
-// Some creates an Opt[T] that asserts equality with v.
+// Some wraps v in an Opt[T] that asserts equality with v.
 func Some[T any](v T) Opt[T] {
 	return Opt[T]{Val: &v}
 }
