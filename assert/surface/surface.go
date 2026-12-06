@@ -86,6 +86,11 @@ func Drain(c <-chan int) int {
 	return 0
 }
 
+// Feed returns a channel of values.
+func Feed(n int) chan int {
+	return make(chan int)
+}
+
 // Limit is the default limit.
 var Limit = 10
 
