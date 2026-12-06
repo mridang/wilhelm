@@ -25,7 +25,6 @@ func (a Anchor) Label() string {
 
 // Gadget is a sized thing.
 type Gadget struct {
-	Anchor
 	Size int
 }
 
