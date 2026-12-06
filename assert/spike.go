@@ -34,8 +34,8 @@ func Tally(label string, n int) string {
 }
 
 // Find finds key.
-func Find(key any) (string, bool) {
-	return "", false
+func Find(key any) (string, bool, error) {
+	return "", false, nil
 }
 
 // Forge builds a gadget.
