@@ -1,0 +1,68 @@
+package surface
+
+// Mode is a string-valued option.
+type Mode string
+
+const (
+	ModeOn  Mode = "on"
+	ModeOff Mode = "off"
+)
+
+// Sizer reports a size.
+type Sizer interface {
+	Size() int
+}
+
+// Base is a named value with a label method.
+type Base struct {
+	Name string
+}
+
+// Label returns the label of b.
+func (b Base) Label() string {
+	return b.Name
+}
+
+// Item is a plain record.
+type Item struct {
+	ID    int
+	Title string
+}
+
+// Tag is a keyed record.
+type Tag struct {
+	Key string
+}
+
+// Count reports how many names were given.
+func Count(name string, n int) string {
+	return name
+}
+
+// Lookup finds key.
+func Lookup(key string) (string, bool) {
+	return key, true
+}
+
+// Make builds an item.
+func Make() *Item {
+	return &Item{}
+}
+
+// Box holds one value.
+type Box[T any] struct {
+	V T
+}
+
+// Pick returns v.
+func Pick[T any](v T) T {
+	return v
+}
+
+// Limit is the default limit.
+var Limit = 10
+
+// Hello greets.
+func Hello() string {
+	return "hi"
+}
