@@ -19,7 +19,7 @@ type Anchor struct {
 }
 
 // Label returns the label of a.
-func (a Anchor) Label() string {
+func (a *Anchor) Label() string {
 	return ""
 }
 
