@@ -87,7 +87,7 @@ func Drain(c <-chan int) int {
 }
 
 // Feed returns a channel of values.
-func Feed(n int) chan int {
+func Feed(n int) <-chan int {
 	return make(chan int)
 }
 
