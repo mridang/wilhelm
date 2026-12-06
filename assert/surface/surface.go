@@ -10,8 +10,8 @@ const (
 
 // Sizer reports a size.
 type Sizer interface {
-	Size() int
 	Weight() int
+	Size() int
 }
 
 // Base is a named value with a label method.
