@@ -13,7 +13,7 @@ type Scanner interface {
 	Read() string
 }
 
-// Anchor is a named type.
+// Anchor is a named type that other types can embed.
 type Anchor struct {
 	Name string `json:"name"`
 }
