@@ -5,6 +5,7 @@ type Tone string
 
 const (
 	ToneOn  Tone = "enabled"
+	ToneAuto Tone = "auto"
 )
 
 // Scanner reads a value.
