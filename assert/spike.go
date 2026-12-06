@@ -15,7 +15,7 @@ type Scanner interface {
 
 // Anchor is a named type.
 type Anchor struct {
-	Name string
+	Name string `json:"name"`
 }
 
 // Label returns the label of a.
