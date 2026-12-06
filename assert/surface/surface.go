@@ -52,6 +52,11 @@ func Lookup(key string) (string, bool) {
 	return key, true
 }
 
+// Reset clears the item.
+func (i *Item) Reset() {
+	i.ID = 0
+}
+
 // Make builds an item.
 func Make() *Item {
 	return &Item{}
