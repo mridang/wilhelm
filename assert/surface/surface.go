@@ -47,7 +47,7 @@ type Tag struct {
 }
 
 // Count reports how many names were given.
-func Count(name string, n int) (string, error) {
+func Count(name string, n int) (out string, err error) {
 	return name, nil
 }
 
