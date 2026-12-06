@@ -9,7 +9,10 @@ const (
 )
 
 // Sizer reports a size.
+type Marker interface{}
+
 type Sizer interface {
+	Marker
 	Size() int
 }
 
