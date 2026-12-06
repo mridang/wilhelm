@@ -28,11 +28,6 @@ type Gadget struct {
 	Mass any
 }
 
-// Tally reports how many names were given.
-func Tally(label string, n int) string {
-	return ""
-}
-
 // Find finds key.
 func Find(key any) (string, bool, error) {
 	return "", false, nil
