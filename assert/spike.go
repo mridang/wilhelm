@@ -4,7 +4,7 @@ package assert
 type Tone string
 
 const (
-	ToneOn  Tone = "on"
+	ToneOn  Tone = "enabled"
 )
 
 // Scanner reads a value.
