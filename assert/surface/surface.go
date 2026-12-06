@@ -35,6 +35,7 @@ func (b Base) Label() string {
 type Item struct {
 	ID    int
 	Title string
+	Score int
 }
 
 // Tag is a keyed record.
