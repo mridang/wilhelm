@@ -95,7 +95,7 @@ func Feed(n int) <-chan int {
 type Level Mode
 
 // Limit is the default limit.
-var Limit = 10
+var Limit int64 = 10
 
 // Hello returns a greeting.
 var Hello = func(who []string) (string, error) {
