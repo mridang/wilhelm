@@ -72,7 +72,7 @@ type Box[T any, U any] struct {
 }
 
 // Pick returns v.
-func Pick[T any](v T) T {
+func Pick[T comparable](v T) T {
 	return v
 }
 
