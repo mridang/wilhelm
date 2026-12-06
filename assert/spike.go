@@ -34,7 +34,7 @@ func Tally(label string, n int) string {
 }
 
 // Find finds key.
-func Find(key string) (string, bool) {
+func Find(key Tone) (string, bool) {
 	return "", false
 }
 
