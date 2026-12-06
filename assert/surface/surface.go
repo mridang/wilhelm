@@ -41,9 +41,15 @@ type Item struct {
 }
 
 // Tag is a keyed record.
+// Extra adds a second name.
+type Extra struct {
+	Name int
+}
+
 type Tag struct {
 	Key string
 	Base
+	Extra
 }
 
 // Tally reports how many names were given and any error.
