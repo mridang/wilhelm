@@ -82,7 +82,7 @@ func helper() int {
 }
 
 // Drain reads from c.
-func Drain(c chan int) int {
+func Drain(c <-chan int) int {
 	return 0
 }
 
