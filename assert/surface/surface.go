@@ -17,7 +17,6 @@ type Marker interface{}
 
 type Sizer interface {
 	Marker
-	Namer
 	Size() int
 }
 
