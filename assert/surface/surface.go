@@ -85,6 +85,6 @@ func helper() int {
 var Limit = 10
 
 // Hello returns a greeting.
-func Hello(who []string) string {
+var Hello = func(who []string) string {
 	return "hi"
 }
