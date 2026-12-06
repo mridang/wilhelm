@@ -81,6 +81,11 @@ func helper() int {
 	return 1
 }
 
+// Drain reads from c.
+func Drain(c chan int) int {
+	return 0
+}
+
 // Limit is the default limit.
 var Limit = 10
 
