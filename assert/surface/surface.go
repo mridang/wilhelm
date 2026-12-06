@@ -4,10 +4,12 @@ package surface
 type Mode string
 
 const (
-	ModeOn  Mode = "enabled"
 	ModeOff Mode = "off"
 	ModeAuto Mode = "auto"
 )
+
+// ModeOn is the on option.
+var ModeOn Mode = "enabled"
 
 // Sizer reports a size.
 type Namer interface {
