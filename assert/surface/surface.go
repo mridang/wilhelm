@@ -9,10 +9,15 @@ const (
 )
 
 // Sizer reports a size.
+type Namer interface {
+	Name() string
+}
+
 type Marker interface{}
 
 type Sizer interface {
 	Marker
+	Namer
 	Size() int
 }
 
