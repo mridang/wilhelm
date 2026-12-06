@@ -94,7 +94,7 @@ func Feed(n int) <-chan int {
 // Level is an alias of Mode.
 type Level Mode
 
-// Limit is the default limit.
+// Limit is the default limit for every caller.
 var Limit int64 = 10
 
 // Hello returns a greeting.
