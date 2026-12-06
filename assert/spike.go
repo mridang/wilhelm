@@ -38,11 +38,6 @@ func Find(key string) (string, bool) {
 	return "", false
 }
 
-// Describe names the gadget.
-func (g Gadget) Describe() string {
-	return ""
-}
-
 // Forge builds a gadget.
 func Forge() *Gadget {
 	return &Gadget{}
