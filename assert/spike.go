@@ -25,7 +25,7 @@ func (a *Anchor) Label() string {
 
 // Gadget is a sized thing.
 type Gadget struct {
-	Weight int
+	Weight any
 }
 
 // Tally reports how many names were given.
