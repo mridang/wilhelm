@@ -52,8 +52,8 @@ func Count(name string, n int) (out string, err error) {
 }
 
 // Lookup finds key.
-func Lookup(key string) (string, bool) {
-	return key, true
+func Lookup(key string) (string, bool, error) {
+	return key, true, nil
 }
 
 // Reset clears the item.
