@@ -29,7 +29,7 @@ type Gadget struct {
 }
 
 // Tally reports how many names were given.
-func Tally(name string, n int) string {
+func Tally(label string, n int) string {
 	return ""
 }
 
