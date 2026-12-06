@@ -10,7 +10,6 @@ const (
 
 // Sizer reports a size.
 type Sizer interface {
-	Weight() int
 	Size() int
 }
 
