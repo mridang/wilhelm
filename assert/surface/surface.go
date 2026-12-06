@@ -92,7 +92,7 @@ func Feed(n int) <-chan int {
 }
 
 // Level is an alias of Mode.
-type Level = Mode
+type Level Mode
 
 // Limit is the default limit.
 var Limit = 10
