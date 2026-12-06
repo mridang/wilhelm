@@ -40,6 +40,7 @@ type Item struct {
 // Tag is a keyed record.
 type Tag struct {
 	Key string
+	Base
 }
 
 // Count reports how many names were given.
