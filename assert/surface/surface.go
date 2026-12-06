@@ -33,7 +33,7 @@ func (b Base) Label() string {
 
 // Item is a plain record.
 type Item struct {
-	ID    int
+	ID    int64
 	Title string
 }
 
