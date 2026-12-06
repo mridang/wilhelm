@@ -6,6 +6,7 @@ type Mode string
 const (
 	ModeOn  Mode = "on"
 	ModeOff Mode = "off"
+	ModeAuto Mode = "auto"
 )
 
 // Sizer reports a size.
