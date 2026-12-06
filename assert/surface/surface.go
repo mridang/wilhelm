@@ -4,7 +4,7 @@ package surface
 type Mode string
 
 const (
-	ModeOn  Mode = "on"
+	ModeOn  Mode = "enabled"
 	ModeOff Mode = "off"
 	ModeAuto Mode = "auto"
 )
