@@ -47,8 +47,8 @@ type Tag struct {
 }
 
 // Count reports how many names were given.
-func Count(name string, n int) string {
-	return name
+func Count(name string, n int) (string, error) {
+	return name, nil
 }
 
 // Lookup finds key.
