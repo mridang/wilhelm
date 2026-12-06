@@ -44,7 +44,7 @@ type Crate[T any] struct {
 }
 
 // Choose returns a zero value of T.
-func Choose[T any](v T) T {
+func Choose[T any, U any](v T) T {
 	var zero T
 	return zero
 }
