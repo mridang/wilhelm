@@ -34,7 +34,7 @@ func (b Base) Label() string {
 // Item is a plain record.
 type Item struct {
 	Title string
-	ID    int64
+	ID    int64 `json:"id"`
 }
 
 // Tag is a keyed record.
