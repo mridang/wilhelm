@@ -98,8 +98,8 @@ type Level Mode
 type Tier int
 
 const (
-	TierA Tier = iota
-	TierB
+	TierB Tier = iota
+	TierA
 	TierC
 )
 
