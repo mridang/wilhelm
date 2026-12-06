@@ -59,6 +59,11 @@ func Pick[T any](v T) T {
 	return v
 }
 
+// helper is unexported.
+func helper() int {
+	return 1
+}
+
 // Limit is the default limit.
 var Limit = 10
 
