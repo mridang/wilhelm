@@ -39,7 +39,7 @@ func Find(key any) (string, bool) {
 }
 
 // Forge builds a gadget.
-func Forge() *Gadget {
+func Forge() any {
 	return &Gadget{}
 }
 
