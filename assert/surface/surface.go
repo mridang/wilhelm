@@ -67,7 +67,7 @@ func Make() *Item {
 }
 
 // Box holds one value.
-type Box[T any] struct {
+type Box[T any, U any] struct {
 	V T
 }
 
