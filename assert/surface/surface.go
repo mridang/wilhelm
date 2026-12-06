@@ -94,6 +94,15 @@ func Feed(n int) <-chan int {
 // Level is an alias of Mode.
 type Level Mode
 
+// Tier orders the tiers.
+type Tier int
+
+const (
+	TierA Tier = iota
+	TierB
+	TierC
+)
+
 // Limit is the default limit for every caller.
 var Limit int64 = 10
 
