@@ -11,7 +11,6 @@ const (
 // Scanner reads a value.
 type Scanner interface {
 	Read() string
-	Close() error
 }
 
 // Anchor is a named type that other types can embed.
