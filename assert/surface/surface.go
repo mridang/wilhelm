@@ -50,6 +50,7 @@ type Tag struct {
 	Key string
 	Base
 	Extra
+	Tags []string
 }
 
 // Tally reports how many names were given and any error.
