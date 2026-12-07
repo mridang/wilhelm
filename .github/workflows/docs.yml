@@ -9,6 +9,9 @@ defaults:
   run:
     working-directory: ./
 
+env:
+  GONOSUMDB: github.com/mridang/wilhelm/*
+
 jobs:
   generate-docs:
     runs-on: ubuntu-latest
@@ -18,7 +21,7 @@ jobs:
         uses: mridang/action-runner-common@v1
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Setup Go
         uses: actions/setup-go@v5
