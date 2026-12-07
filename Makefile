@@ -1,4 +1,4 @@
-.PHONY: default build test lint format format-check generate generate-all clean clean-coverage crd-list verify-all
+.PHONY: default build test lint format format-check docs generate generate-all clean clean-coverage crd-list verify-all
 
 export GO111MODULE=on
 
@@ -27,6 +27,9 @@ format:
 format-check:
 	dprint check
 	test -z "$$(gofmt -s -l .)"
+
+docs:
+	go run github.com/johnstarich/go/gopages@v0.1.29 -out build/docs
 
 generate:
 	go generate ./...
