@@ -53,7 +53,7 @@ metadata doesn't break the assertion.
 | [`github.com/mridang/wilhelm`](.)         | Core engine + generators + core K8s assertion catalogue                                                                                                       |
 | [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `SomePtr`, `Matching`, `Ptr`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator) |
 | [`env/`](env)                             | `Env` + `NewEnv(cfg, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone`                  |
-| `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules)                                                                                                                     |
+| `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules); `env/...` exposes free functions `GetX(env, t, name)`, `GetXE`, and `AssertX` per kind                             |
 
 Generated files are committed; the generators live under `internal/gen` and only need
 running when an upstream version changes (`make generate-all`).
@@ -99,6 +99,36 @@ Importing one CRD subpackage pair (Flux Helm releases, for example):
 ```bash
 go get github.com/mridang/wilhelm/assert/flux/helm
 go get github.com/mridang/wilhelm/env/flux/helm
+```
+
+The getters on `Env` and its `AssertPartial` / `AssertNone` only cover the
+core Kubernetes, Gateway API and Prometheus Operator types. A CRD
+subpackage cannot add methods to `Env`, so it exposes package-level
+functions that take the `*env.Env` as their first argument instead: for
+each kind there is `GetX(env, t, name)`, `GetXE(env, t, name)` (returns an
+error instead of failing the test) and `AssertX(env, t, name, assertion)`,
+which takes the matching `XAssertion` from the `assert/...` twin package:
+
+```go
+import (
+	"testing"
+
+	"github.com/mridang/wilhelm/assert"
+	traefikassert "github.com/mridang/wilhelm/assert/traefik/io/v1alpha1"
+	"github.com/mridang/wilhelm/env"
+	traefikenv "github.com/mridang/wilhelm/env/traefik/io/v1alpha1"
+)
+
+func checkIngressRoute(t *testing.T, e *env.Env) {
+	route := traefikenv.GetIngressRoute(e, t, "my-route")
+	t.Log(route.Spec.EntryPoints)
+
+	traefikenv.AssertIngressRoute(e, t, "my-route", traefikassert.IngressRouteAssertion{
+		Spec: traefikassert.IngressRouteSpecAssertion{
+			EntryPoints: assert.Some([]string{"websecure"}),
+		},
+	})
+}
 ```
 
 Bring your own cluster — wilhelm takes a `*rest.Config` from
