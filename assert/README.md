@@ -9,6 +9,7 @@ fields a test cares about; everything else is ignored.
 | ------------------------- | ---------------------------------------------------------------------------- |
 | `Opt[T]`                  | Wraps an optional expected value for one field of an assertion struct.       |
 | `Some(v)`                 | Builds an `Opt[T]` that asserts equality with `v`.                           |
+| `None[T]()`               | Builds an empty `Opt[T]` that skips the field, same as the zero value.       |
 | `Matching(m)`             | Builds an `Opt[T]` that delegates to a `gomega` matcher instead of equality. |
 | `Ptr(v)`                  | Returns `&v`. Use when you need a literal pointer outside an `Opt`.          |
 | `Assertable`              | Marker interface implemented by every generated `XxxAssertion` struct.       |

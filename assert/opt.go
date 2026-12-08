@@ -15,6 +15,11 @@ func Some[T any](v T) Opt[T] {
 	return Opt[T]{Val: &v}
 }
 
+// None creates an Opt[T] with no expected value, so the field it fills is skipped.
+func None[T any]() Opt[T] {
+	return Opt[T]{}
+}
+
 // Matching creates an Opt[T] that uses a gomega matcher instead of equality.
 func Matching[T any](m types.GomegaMatcher) Opt[T] {
 	return Opt[T]{Matcher: m}
