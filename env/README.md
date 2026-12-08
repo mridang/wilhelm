@@ -8,7 +8,7 @@ assertion-dispatching `AssertPartial` method, on top of the
 
 | Symbol                               | Purpose                                                                                                                              |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Env`                                | Struct holding `Ctx`, `Namespace`, `Client *kubernetes.Clientset`, `DynamicClient dynamic.Interface`.                                |
+| `Env`                                | Struct holding `Ctx`, `Namespace`, `Client kubernetes.Interface`, `DynamicClient dynamic.Interface`.                                 |
 | `NewEnvWithContext(cfg, ctx, ns)`    | Builds an `Env` from a `*rest.Config` and a base context.                                                                            |
 | `DefaultNamespace`                   | String constant `"default"`, the namespace used when a test names none.                                                              |
 | `(*Env).WithNamespace(ns)`           | Returns a copy of the `Env` that targets another namespace.                                                                          |

@@ -31,7 +31,7 @@ type Env struct {
 	Namespace string
 
 	// Client is the typed Kubernetes clientset.
-	Client *kubernetes.Clientset
+	Client kubernetes.Interface
 
 	// DynamicClient fetches arbitrary resources (CRDs and core types alike)
 	// as unstructured.Unstructured values.
