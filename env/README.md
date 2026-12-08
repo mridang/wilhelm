@@ -45,7 +45,7 @@ func TestMyChart(t *testing.T) {
 	// Option A: fetch + assert in one call.
 	e.AssertPartial(t, "my-release", assert.DeploymentAssertion{
 		Spec: assert.DeploymentSpecAssertion{
-			Replicas: assert.SomePtr(int32(3)),
+			Replicas: assert.Some(assert.Ptr(int32(3))),
 		},
 	})
 

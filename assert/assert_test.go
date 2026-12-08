@@ -112,12 +112,12 @@ func TestPartial_ScalarMismatch(t *testing.T) {
 	require.True(t, failed, "expected scalar mismatch to fail the test")
 }
 
-func TestPartial_PointerScalarWithSomePtr(t *testing.T) {
+func TestPartial_PointerScalar(t *testing.T) {
 	t.Parallel()
 	replicas := int32(3)
 	actual := fixtureSpec{Replicas: &replicas}
 	assert.Partial(t, actual, fixtureSpecAssertion{
-		Replicas: assert.SomePtr(int32(3)),
+		Replicas: assert.Some(assert.Ptr(int32(3))),
 	})
 }
 
@@ -250,14 +250,6 @@ func TestPtr(t *testing.T) {
 	p := assert.Ptr(int32(42))
 	require.NotNil(t, p)
 	require.Equal(t, int32(42), *p)
-}
-
-func TestSomePtr(t *testing.T) {
-	t.Parallel()
-	o := assert.SomePtr(true)
-	require.NotNil(t, o.Val)
-	require.NotNil(t, *o.Val)
-	require.True(t, **o.Val)
 }
 
 // deepSpec is the actual value layout for the deep-recursion tests.
@@ -485,7 +477,7 @@ func TestPartial_SliceOfAssertableNested(t *testing.T) {
 		Containers: assert.Some([]envoyContainerAssertion{{
 			Name: assert.Some("envoy"),
 			Ports: assert.Some([]envoyPortAssertion{
-				{Name: assert.Some("http"), NodePtr: assert.SomePtr(int32(30080))},
+				{Name: assert.Some("http"), NodePtr: assert.Some(assert.Ptr(int32(30080)))},
 				{Name: assert.Some("metrics")},
 			}),
 		}}),

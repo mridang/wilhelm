@@ -15,12 +15,6 @@ func Some[T any](v T) Opt[T] {
 	return Opt[T]{Val: &v}
 }
 
-// SomePtr creates an Opt[*T] for fields whose underlying type is a pointer.
-// Use SomePtr(true) instead of Some(boolPtr(true)).
-func SomePtr[T any](v T) Opt[*T] {
-	return Some(&v)
-}
-
 // Matching creates an Opt[T] that uses a gomega matcher instead of equality.
 func Matching[T any](m types.GomegaMatcher) Opt[T] {
 	return Opt[T]{Matcher: m}

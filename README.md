@@ -28,7 +28,7 @@ func TestMyDeployment(t *testing.T) {
 
 	e.AssertPartial(t, "my-release", assert.DeploymentAssertion{
 		Spec: assert.DeploymentSpecAssertion{
-			Replicas: assert.SomePtr(int32(3)),
+			Replicas: assert.Some(assert.Ptr(int32(3))),
 			Template: assert.PodTemplateSpecAssertion{
 				Spec: assert.PodSpecAssertion{
 					Containers: assert.Some([]assert.ContainerAssertion{
@@ -51,7 +51,7 @@ metadata doesn't break the assertion.
 | Module                                    | Role                                                                                                                                                          |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`github.com/mridang/wilhelm`](.)         | Core engine + generators + core K8s assertion catalogue                                                                                                       |
-| [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `SomePtr`, `Matching`, `Ptr`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator) |
+| [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `Matching`, `Ptr`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator) |
 | [`env/`](env)                             | `Env` + `NewEnv(cfg, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone`                  |
 | `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules); `env/...` exposes free functions `GetX(env, t, name)`, `GetXE`, and `AssertX` per kind                             |
 
@@ -141,7 +141,6 @@ or wrap `kubectl`.
 | -------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Zero (`Opt[T]{}`)                | Skipped.                                                                                          |
 | `Some(v)`                        | `require.Equal(actual, v)`.                                                                       |
-| `SomePtr(v)`                     | Same, for pointer-typed fields.                                                                   |
 | `Matching(m)`                    | Delegates to a [gomega](https://github.com/onsi/gomega) matcher. Wins over `Val` if both are set. |
 | Nested `XxxAssertion` (zero)     | Skipped.                                                                                          |
 | Nested `XxxAssertion` (non-zero) | Recurses.                                                                                         |
