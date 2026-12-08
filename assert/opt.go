@@ -6,8 +6,8 @@ import "github.com/onsi/gomega/types"
 // Val holds a concrete expected value; Matcher holds a gomega matcher.
 // If Matcher is set it takes precedence over Val.
 type Opt[T any] struct {
-	Val     *T
 	Matcher types.GomegaMatcher
+	Val     *T
 }
 
 // Some creates an Opt[T] that asserts equality with v.
