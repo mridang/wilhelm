@@ -9,7 +9,7 @@ assertion-dispatching `AssertPartial` method, on top of the
 | Symbol                               | Purpose                                                                                                                              |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `Env`                                | Struct holding `Ctx`, `Namespace`, `Client *kubernetes.Clientset`, `DynamicClient dynamic.Interface`.                                |
-| `NewEnvWithContext(ctx, cfg, ns)`    | Builds an `Env` from a base context and a `*rest.Config`.                                                                            |
+| `NewEnvWithContext(cfg, ctx, ns)`    | Builds an `Env` from a `*rest.Config` and a base context.                                                                            |
 | `(*Env).Get<Resource>(t, name)`      | Fetches one resource by name, failing the test on error. **138 of these** are generated, one per resource in `kubernetes.Interface`. |
 | `(*Env).Get<Resource>E(t, name)`     | Same, but returns `error` (use for not-found checks).                                                                                |
 | `(*Env).AssertPartial(t, name, asn)` | Type-switches on the concrete `assert.Assertable`, fetches the matching resource, and runs `assert.Partial`.                         |
@@ -37,7 +37,7 @@ func TestMyChart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e, err := env.NewEnvWithContext(context.Background(), cfg, "my-namespace")
+	e, err := env.NewEnvWithContext(cfg, context.Background(), "my-namespace")
 	if err != nil {
 		t.Fatal(err)
 	}

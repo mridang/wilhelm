@@ -25,7 +25,7 @@ import (
 
 func TestMyDeployment(t *testing.T) {
 	cfg, _ := clientcmd.BuildConfigFromFlags("", os.Getenv("KUBECONFIG"))
-	e, _ := env.NewEnvWithContext(context.Background(), cfg, "my-namespace")
+	e, _ := env.NewEnvWithContext(cfg, context.Background(), "my-namespace")
 
 	e.AssertPartial(t, "my-release", assert.DeploymentAssertion{
 		Spec: assert.DeploymentSpecAssertion{
@@ -53,7 +53,7 @@ metadata doesn't break the assertion.
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`github.com/mridang/wilhelm`](.)         | Core engine + generators + core K8s assertion catalogue                                                                                                      |
 | [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator)                              |
-| [`env/`](env)                             | `Env` + `NewEnvWithContext(ctx, cfg, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone` |
+| [`env/`](env)                             | `Env` + `NewEnvWithContext(cfg, ctx, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone` |
 | `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules); `env/...` exposes free functions `GetX(env, t, name)`, `GetXE`, and `AssertX` per kind                            |
 
 Generated files are committed; the generators live under `internal/gen` and only need

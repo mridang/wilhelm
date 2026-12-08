@@ -35,10 +35,12 @@ type Env struct {
 	DynamicClient dynamic.Interface
 }
 
-// NewEnvWithContext builds an Env from a base context, a *rest.Config and a
+// NewEnvWithContext builds an Env from a *rest.Config, a base context and a
 // target namespace. Tests obtain the rest.Config however they like
 // (in-cluster, kubeconfig file, custom transport) and pass it in.
-func NewEnvWithContext(ctx context.Context, cfg *rest.Config, namespace string) (*Env, error) {
+//
+//nolint:revive // the context is deliberately the second parameter.
+func NewEnvWithContext(cfg *rest.Config, ctx context.Context, namespace string) (*Env, error) {
 	if cfg == nil {
 		return nil, errNilConfig
 	}
