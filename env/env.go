@@ -15,6 +15,9 @@ var (
 	errEmptyNamespace = errors.New("empty namespace")
 )
 
+// DefaultNamespace is the namespace that a test uses when it does not name one.
+const DefaultNamespace = "default"
+
 // Env is the per-test environment passed to wilhelm's resource getters and
 // AssertPartial dispatcher. It owns a Kubernetes typed client, a dynamic
 // client (for CRDs that wilhelm does not have a typed clientset for), the

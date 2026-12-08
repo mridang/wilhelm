@@ -10,6 +10,7 @@ assertion-dispatching `AssertPartial` method, on top of the
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `Env`                                | Struct holding `Ctx`, `Namespace`, `Client *kubernetes.Clientset`, `DynamicClient dynamic.Interface`.                                |
 | `NewEnvWithContext(cfg, ctx, ns)`    | Builds an `Env` from a `*rest.Config` and a base context.                                                                            |
+| `DefaultNamespace`                   | String constant `"default"`, the namespace used when a test names none.                                                              |
 | `(*Env).Get<Resource>(t, name)`      | Fetches one resource by name, failing the test on error. **138 of these** are generated, one per resource in `kubernetes.Interface`. |
 | `(*Env).Get<Resource>E(t, name)`     | Same, but returns `error` (use for not-found checks).                                                                                |
 | `(*Env).AssertPartial(t, name, asn)` | Type-switches on the concrete `assert.Assertable`, fetches the matching resource, and runs `assert.Partial`.                         |
