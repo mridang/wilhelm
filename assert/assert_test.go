@@ -117,7 +117,7 @@ func TestPartial_PointerScalar(t *testing.T) {
 	replicas := int32(3)
 	actual := fixtureSpec{Replicas: &replicas}
 	assert.Partial(t, actual, fixtureSpecAssertion{
-		Replicas: assert.Some(assert.Ptr(int32(3))),
+		Replicas: assert.Some(new(int32(3))),
 	})
 }
 
@@ -213,7 +213,7 @@ func TestPartial_GomegaMatcherTakesPrecedenceOverVal(t *testing.T) {
 	// Val would mismatch ("nginx:1.99"); Matcher must win and pass.
 	assert.Partial(t, actual, fixtureSpecAssertion{
 		Image: assert.Opt[string]{
-			Val:     assert.Ptr("nginx:1.99"),
+			Val:     new("nginx:1.99"),
 			Matcher: gomega.MatchRegexp(`^nginx:`),
 		},
 	})
@@ -243,13 +243,6 @@ func TestPartial_NilActualPointerFailsLoudly(t *testing.T) {
 		assert.Partial(mt, actual, fixtureSpecAssertion{Image: assert.Some("nginx")})
 	})
 	require.True(t, failed)
-}
-
-func TestPtr(t *testing.T) {
-	t.Parallel()
-	p := assert.Ptr(int32(42))
-	require.NotNil(t, p)
-	require.Equal(t, int32(42), *p)
 }
 
 // deepSpec is the actual value layout for the deep-recursion tests.
@@ -477,7 +470,7 @@ func TestPartial_SliceOfAssertableNested(t *testing.T) {
 		Containers: assert.Some([]envoyContainerAssertion{{
 			Name: assert.Some("envoy"),
 			Ports: assert.Some([]envoyPortAssertion{
-				{Name: assert.Some("http"), NodePtr: assert.Some(assert.Ptr(int32(30080)))},
+				{Name: assert.Some("http"), NodePtr: assert.Some(new(int32(30080)))},
 				{Name: assert.Some("metrics")},
 			}),
 		}}),

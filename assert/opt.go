@@ -20,14 +20,6 @@ func None[T any]() Opt[T] {
 	return Opt[T]{}
 }
 
-// Ptr returns a pointer to v. Use Ptr(int32(60)) instead of defining local
-// int32Ptr closures.
-func Ptr[T any](v T) *T {
-	p := new(T)
-	*p = v
-	return p
-}
-
 // Assertable is the marker interface implemented by every generated
 // assertion struct. The method is exported so CRD subpackages (and tests)
 // outside the core assert package can satisfy it.
