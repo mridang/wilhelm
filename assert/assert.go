@@ -47,7 +47,7 @@ func doPartial(t *testing.T, actualVal, assertionVal reflect.Value, msgAndArgs [
 	if assertionVal.Kind() != reflect.Struct {
 		panic(fmt.Sprintf(
 			"AssertPartial: assertion must be a struct or pointer to struct, got %v",
-			assertionVal.Kind(),
+			kindName(assertionVal),
 		))
 	}
 
@@ -65,6 +65,11 @@ func doPartial(t *testing.T, actualVal, assertionVal reflect.Value, msgAndArgs [
 		}
 		assertField(t, fieldInfo.Name, actualField, fieldVal, msgAndArgs)
 	}
+}
+
+// kindName returns the name of v's reflect kind for use in panic messages.
+func kindName(v reflect.Value) string {
+	return v.Kind().String()
 }
 
 func derefPtr(
