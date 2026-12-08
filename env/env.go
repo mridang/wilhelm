@@ -35,7 +35,7 @@ type Env struct {
 
 	// DynamicClient fetches arbitrary resources (CRDs and core types alike)
 	// as unstructured.Unstructured values.
-	DynamicClient dynamic.Interface
+	DynamicClient *dynamic.DynamicClient
 }
 
 // NewEnvWithContext builds an Env from a *rest.Config, a base context and a
