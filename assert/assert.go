@@ -16,7 +16,9 @@ import (
 var assertableType = reflect.TypeFor[Assertable]()
 
 // Partial walks the assertion struct via reflection and compares set fields
-// against actual. Fields left at their zero value are skipped.
+// against actual. Fields left at their zero value are skipped, and an Opt
+// that carries a gomega matcher is checked with that matcher instead of
+// equality.
 //
 // actual may be a struct or a pointer to a struct. assertion must implement
 // Assertable. msgAndArgs is forwarded to the underlying require calls.
