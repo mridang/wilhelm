@@ -65,3 +65,11 @@ func NewEnvWithContext(cfg *rest.Config, ctx context.Context, namespace string) 
 		DynamicClient: dyn,
 	}, nil
 }
+
+// WithNamespace returns a copy of env that targets namespace. The copy shares
+// the clients and the base context with env.
+func (env *Env) WithNamespace(namespace string) *Env {
+	next := *env
+	next.Namespace = namespace
+	return &next
+}
