@@ -224,7 +224,7 @@ func TestPartial_GomegaMatcherFailureFlagsTest(t *testing.T) {
 	actual := fixtureSpec{Image: "nginx:1.27"}
 	failed := expectFailure(t, func(mt *testing.T) {
 		assert.Partial(mt, actual, fixtureSpecAssertion{
-			Image: assert.Matching[string](gomega.MatchRegexp(`^redis:`)),
+			Image: assert.Opt[string]{Matcher: gomega.MatchRegexp(`^redis:`)},
 		})
 	})
 	require.True(t, failed)

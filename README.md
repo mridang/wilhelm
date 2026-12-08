@@ -48,12 +48,12 @@ metadata doesn't break the assertion.
 
 ## Repo layout
 
-| Module                                    | Role                                                                                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`github.com/mridang/wilhelm`](.)         | Core engine + generators + core K8s assertion catalogue                                                                                                       |
-| [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `Matching`, `Ptr`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator) |
-| [`env/`](env)                             | `Env` + `NewEnv(cfg, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone`                  |
-| `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules); `env/...` exposes free functions `GetX(env, t, name)`, `GetXE`, and `AssertX` per kind                             |
+| Module                                    | Role                                                                                                                                         |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`github.com/mridang/wilhelm`](.)         | Core engine + generators + core K8s assertion catalogue                                                                                      |
+| [`assert/`](assert)                       | `Partial`, `Opt[T]`, `Some`, `Ptr`, `Assertable`, plus 500+ generated assertion structs (core K8s + Gateway API + Prometheus Operator)       |
+| [`env/`](env)                             | `Env` + `NewEnv(cfg, ns)`, 138 typed resource types (`GetX` / `GetXE` per type = 276 methods), type-switching `AssertPartial` / `AssertNone` |
+| `assert/<family>/<v>`, `env/<family>/<v>` | Per-CRD subpackages (separate Go modules); `env/...` exposes free functions `GetX(env, t, name)`, `GetXE`, and `AssertX` per kind            |
 
 Generated files are committed; the generators live under `internal/gen` and only need
 running when an upstream version changes (`make generate-all`).
@@ -137,16 +137,15 @@ or wrap `kubectl`.
 
 ## Field semantics at a glance
 
-| Assertion field                  | Behaviour                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Zero (`Opt[T]{}`)                | Skipped.                                                                                          |
-| `Some(v)`                        | `require.Equal(actual, v)`.                                                                       |
-| `Matching(m)`                    | Delegates to a [gomega](https://github.com/onsi/gomega) matcher. Wins over `Val` if both are set. |
-| Nested `XxxAssertion` (zero)     | Skipped.                                                                                          |
-| Nested `XxxAssertion` (non-zero) | Recurses.                                                                                         |
-| `Opt[[]XxxAssertion]`            | Length must match; recurses element-by-element.                                                   |
-| `Opt[map[K]V]` (non-empty)       | Subset match — actual may have extra keys.                                                        |
-| `Opt[map[K]V]` (empty)           | Actual must also be empty.                                                                        |
+| Assertion field                  | Behaviour                                       |
+| -------------------------------- | ----------------------------------------------- |
+| Zero (`Opt[T]{}`)                | Skipped.                                        |
+| `Some(v)`                        | `require.Equal(actual, v)`.                     |
+| Nested `XxxAssertion` (zero)     | Skipped.                                        |
+| Nested `XxxAssertion` (non-zero) | Recurses.                                       |
+| `Opt[[]XxxAssertion]`            | Length must match; recurses element-by-element. |
+| `Opt[map[K]V]` (non-empty)       | Subset match — actual may have extra keys.      |
+| `Opt[map[K]V]` (empty)           | Actual must also be empty.                      |
 
 ## Development
 
