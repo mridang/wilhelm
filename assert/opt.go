@@ -26,9 +26,9 @@ func Matching[T any](m types.GomegaMatcher) Opt[T] {
 	return Opt[T]{Matcher: m}
 }
 
-// Ptr returns a pointer to v. Use Ptr(int32(60)) instead of defining local
+// Pointer returns a pointer to v. Use Pointer(int32(60)) instead of defining local
 // int32Ptr closures.
-func Ptr[T any](v T) *T {
+func Pointer[T any](v T) *T {
 	p := new(T)
 	*p = v
 	return p

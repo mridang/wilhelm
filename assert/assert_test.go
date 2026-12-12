@@ -213,7 +213,7 @@ func TestPartial_GomegaMatcherTakesPrecedenceOverVal(t *testing.T) {
 	// Val would mismatch ("nginx:1.99"); Matcher must win and pass.
 	assert.Partial(t, actual, fixtureSpecAssertion{
 		Image: assert.Opt[string]{
-			Val:     assert.Ptr("nginx:1.99"),
+			Val:     assert.Pointer("nginx:1.99"),
 			Matcher: gomega.MatchRegexp(`^nginx:`),
 		},
 	})
@@ -247,7 +247,7 @@ func TestPartial_NilActualPointerFailsLoudly(t *testing.T) {
 
 func TestPtr(t *testing.T) {
 	t.Parallel()
-	p := assert.Ptr(int32(42))
+	p := assert.Pointer(int32(42))
 	require.NotNil(t, p)
 	require.Equal(t, int32(42), *p)
 }
