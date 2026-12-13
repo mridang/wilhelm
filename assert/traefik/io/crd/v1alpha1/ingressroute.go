@@ -29,7 +29,7 @@ type IngressRouteSpec struct {
 type Route struct {
 	// Match defines the router's rule.
 	// More info: https://doc.traefik.io/traefik/v3.6/reference/routing-configuration/http/routing/rules-and-priority/
-	Match string `json:"match"`
+	Match string `json:"matchRule"`
 	// Kind defines the kind of the route.
 	// Rule is the only supported kind.
 	// If not defined, defaults to Rule.
