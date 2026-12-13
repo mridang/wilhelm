@@ -250,3 +250,5 @@ type IngressRouteList struct {
 	// Items is the list of IngressRoute.
 	Items []IngressRoute `json:"items"`
 }
+
+// ci proof control comment
