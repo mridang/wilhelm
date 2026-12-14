@@ -22,11 +22,11 @@ func SomePtr[T any](v T) Opt[*T] {
 }
 
 // Matching creates an Opt[T] that uses a gomega matcher instead of equality.
-func Matching[T any](m types.GomegaMatcher) Opt[T] {
-	return Opt[T]{Matcher: m}
+func Matching[T any](matcher types.GomegaMatcher) Opt[T] {
+	return Opt[T]{Matcher: matcher}
 }
 
-// Ptr returns a pointer to v. Use Ptr(int32(60)) instead of defining local
+// Ptr gives a pointer to v. Use Ptr(int32(60)) instead of defining local
 // int32Ptr closures.
 func Ptr[T any](v T) *T {
 	p := new(T)
@@ -40,3 +40,6 @@ func Ptr[T any](v T) *T {
 type Assertable interface {
 	IsAssertable()
 }
+
+// Zero returns an empty Opt.
+func Zero[T any]() Opt[T] { return Opt[T]{} }

@@ -8,4 +8,6 @@ type ObjectReference struct {
 	Name string `json:"name"`
 	// Namespace defines the namespace of the referenced Traefik resource.
 	Namespace string `json:"namespace,omitempty"`
+	// Cluster is optional.
+	Cluster string `json:"cluster,omitempty"`
 }
