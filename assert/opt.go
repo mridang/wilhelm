@@ -17,21 +17,14 @@ func Some[T any](v T) Opt[T] {
 
 // SomePtr creates an Opt[*T] for fields whose underlying type is a pointer.
 // Use SomePtr(true) instead of Some(boolPtr(true)).
-func SomePtr[T any](v T) Opt[*T] {
-	return Some(&v)
+func SomePtr[T any](v T) *Opt[*T] {
+	o := Some(&v)
+	return &o
 }
 
 // Matching creates an Opt[T] that uses a gomega matcher instead of equality.
-func Matching[T any](m types.GomegaMatcher) Opt[T] {
-	return Opt[T]{Matcher: m}
-}
-
-// Ptr returns a pointer to v. Use Ptr(int32(60)) instead of defining local
-// int32Ptr closures.
-func Ptr[T any](v T) *T {
-	p := new(T)
-	*p = v
-	return p
+func Matching[T any](m *types.GomegaMatcher) Opt[T] {
+	return Opt[T]{Matcher: *m}
 }
 
 // Assertable is the marker interface implemented by every generated
@@ -39,4 +32,5 @@ func Ptr[T any](v T) *T {
 // outside the core assert package can satisfy it.
 type Assertable interface {
 	IsAssertable()
+	AssertionName() string
 }
