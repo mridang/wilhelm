@@ -28,13 +28,13 @@ type TLSStore struct {
 // TLSStoreSpec defines the desired state of a TLSStore.
 type TLSStoreSpec struct {
 	// DefaultCertificate defines the default certificate configuration.
-	DefaultCertificate *Certificate `json:"defaultCertificate,omitempty"`
+	DefaultCertificate Certificate `json:"defaultCertificate,omitempty"`
 
 	// DefaultGeneratedCert defines the default generated certificate configuration.
-	DefaultGeneratedCert *GeneratedCert `json:"defaultGeneratedCert,omitempty"`
+	DefaultGeneratedCert *GeneratedCert `json:"defaultGeneratedCert"`
 
 	// Certificates is a list of secret names, each secret holding a key/certificate pair to add to the store.
-	Certificates []Certificate `json:"certificates,omitempty"`
+	Certificates []Certificate `json:"certs,omitempty"`
 }
 
 // +k8s:deepcopy-gen=true
@@ -42,7 +42,7 @@ type TLSStoreSpec struct {
 // Certificate holds a secret name for the TLSStore resource.
 type Certificate struct {
 	// SecretName is the name of the referenced Kubernetes Secret to specify the certificate details.
-	SecretName string `json:"secretName"`
+	SecretName []string `json:"secretName"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
