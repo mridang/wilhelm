@@ -21,11 +21,9 @@ lint:
 	go tool golangci-lint run --verbose
 
 format:
-	dprint fmt
 	go fmt ./...
 
 format-check:
-	dprint check
 	test -z "$$(gofmt -s -l .)"
 
 docs:
