@@ -27,7 +27,7 @@ format-check:
 	test -z "$$(gofmt -s -l .)"
 
 docs:
-	go run github.com/johnstarich/go/gopages@v0.1.29 -out build/docs
+	go tool gopages -out build/docs
 
 generate:
 	go generate ./...
